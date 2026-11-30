@@ -581,7 +581,7 @@ function MarketPage({ t, walletAddress, onConnect, tonConnect }: { t: (phrase: s
   const [purchaseBusy, setPurchaseBusy] = useState(false)
   const [purchaseMessage, setPurchaseMessage] = useState('')
   const [purchaseError, setPurchaseError] = useState('')
-  const saleEndpoint = 'https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/DOGS MEH-sale'
+  const saleEndpoint = 'https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/dogs-meh-sale'
   const saleRequest = async (body: Record<string, unknown>) => {
     const response = await fetch(saleEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     const data = await response.json().catch(() => ({}))
@@ -733,7 +733,7 @@ function MarketPage({ t, walletAddress, onConnect, tonConnect }: { t: (phrase: s
     let cancelled = false
     const loadQuote = async () => {
       try {
-        const response = await fetch('https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/DOGS MEH-sale', {
+        const response = await fetch('https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/dogs-meh-sale', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'quote' })
@@ -968,7 +968,7 @@ export default function App() {
   }
   const refreshBalance = () => setBalanceRefresh((value) => value + 1)
   const walletVerificationEndpoint = 'https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/wallet-verification'
-  const miningEndpoint = 'https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/DOGS MEH-mining'
+  const miningEndpoint = 'https://YOUR_DOGS_MEH_PROJECT.supabase.co/functions/v1/dogs-meh-mining'
   const postTelegramAction = async (endpoint: string, body: Record<string, unknown>) => {
     if (!WebApp.initData) throw new Error(t('Abre DOGS MEH desde el bot oficial de Telegram.'))
     const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, initData: WebApp.initData }) })
